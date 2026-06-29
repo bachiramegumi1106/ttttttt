@@ -1,0 +1,233 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivedh AI | welcome</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #FFF5F7;
+            --surface: rgba(255, 255, 255, 0.85);
+            --primary: #FF4D94; 
+            --primary-glow: rgba(255, 77, 148, 0.4);
+            --text: #4A0E2E;
+            --text-dim: #9D7382;
+            --border: rgba(255, 77, 148, 0.15);
+            --glass: blur(20px);
+        }
+
+        .dark-mode {
+            --bg: #000000;
+            --surface: rgba(20, 5, 12, 0.8);
+            --primary: #FF2D85;
+            --primary-glow: rgba(255, 45, 133, 0.6);
+            --text: #FFD1E1;
+            --text-dim: #B38697;
+            --border: rgba(255, 45, 133, 0.25);
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+
+        /* Background Effects */
+        .aura { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .toy { position: absolute; width: 60px; height: 60px; background: var(--surface); backdrop-filter: var(--glass); border: 1px solid var(--border); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 30px; animation: wiggle 6s ease-in-out infinite; z-index: 1; box-shadow: 0 10px 30px var(--primary-glow); }
+        @keyframes wiggle { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(10px, -15px) rotate(8deg); } 75% { transform: translate(-10px, 15px) rotate(-8deg); } }
+
+        /* Landing Page */
+        #landing { position: absolute; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s; }
+        #landing h1 { font-family: 'Outfit', sans-serif; font-size: 4.5rem; margin: 0; background: linear-gradient(to right, var(--primary), #FFB7C5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 15px var(--primary-glow)); }
+        .enter-btn { margin-top: 40px; padding: 20px 60px; border-radius: 50px; border: none; background: var(--primary); color: white; font-size: 1.3rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 30px var(--primary-glow); letter-spacing: 1px; }
+        .enter-btn:hover { transform: scale(1.1); box-shadow: 0 0 50px var(--primary); }
+
+        /* Main App */
+        #app { display: none; opacity: 0; width: 100%; height: 100%; display: flex; }
+        aside { width: 320px; background: var(--surface); backdrop-filter: var(--glass); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 35px; z-index: 10; }
+        .btn-main { background: var(--primary); color: white; border: none; padding: 16px; border-radius: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 25px var(--primary-glow); }
+        .history { flex: 1; overflow-y: auto; margin: 30px 0; }
+        .hist-item { padding: 14px; border-radius: 15px; cursor: pointer; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-dim); }
+        .hist-item.active { background: var(--primary); color: white; box-shadow: 0 5px 15px var(--primary-glow); }
+
+        main { flex: 1; display: flex; flex-direction: column; z-index: 5; }
+        header { height: 90px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: var(--surface); }
+        .chat-box { flex: 1; padding: 50px; overflow-y: auto; display: flex; flex-direction: column; gap: 30px; }
+        .bubble { max-width: 75%; padding: 20px 25px; border-radius: 25px; line-height: 1.7; border: 1px solid var(--border); animation: pop 0.4s ease; }
+        .msg-user { align-self: flex-end; }
+        .msg-user .bubble { background: var(--primary); color: white; border-bottom-right-radius: 4px; box-shadow: 0 10px 30px var(--primary-glow); }
+        .msg-bot { align-self: flex-start; }
+        .msg-bot .bubble { background: var(--surface); border-bottom-left-radius: 4px; }
+
+        .input-wrap { padding: 40px 100px; }
+        .input-bar { background: var(--surface); backdrop-filter: var(--glass); border: 2px solid var(--border); border-radius: 40px; padding: 15px 30px; display: flex; align-items: center; gap: 20px; box-shadow: 0 20px 60px rgba(255, 77, 148, 0.1); }
+        textarea { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 1.1rem; resize: none; max-height: 150px; }
+        .send-btn { width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--primary); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--primary-glow); }
+
+        @keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="aura">
+        <div class="toy" style="top: 15%; left: 25%;"> </div>
+        <div class="toy" style="top: 60%; left: 85%; animation-delay: 1s;">📸</div>
+        <div class="toy" style="top: 25%; left: 75%; animation-delay: 2s;">🚀</div>
+    </div>
+
+    <div id="landing">
+        <h1>Trivedh AI</h1>
+        <p style="color: var(--text-dim); font-size: 1.2rem; margin-top: 10px;"> | 2026 Ready</p>
+        <button class="enter-btn" onclick="startApp()">LETS HAVE A CONVERSATION</button>
+    </div>
+
+    <div id="app">
+        <aside>
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 40px;">
+                <div style="width: 45px; height: 45px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.6rem;">T</div>
+                <span style="font-weight: 700; font-size: 1.5rem;">Workspace</span>
+            </div>
+            <button class="btn-main" onclick="newChat()"><i data-lucide="plus"></i> New Session</button>
+            <div class="history" id="chatHistory"></div>
+            <div style="padding-top: 20px; border-top: 1px solid var(--border);">
+                <div class="hist-item" onclick="toggleDark()"><i data-lucide="moon"></i> Appearance</div>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <div id="activeTitle" style="font-weight: 700;">General Assistant</div>
+                <div style="display: flex; gap: 15px;">
+                    <button class="send-btn" style="background:transparent; color:var(--primary);" onclick="exportText()"><i data-lucide="download"></i></button>
+                </div>
+            </header>
+            <div class="chat-box" id="chatArea"></div>
+            <div class="input-wrap">
+                <div class="input-bar">
+                    <textarea id="uInput" placeholder="How can I help you in 2026?" rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+                    <button class="send-btn" onclick="sendMessage()"><i data-lucide="arrow-up"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // YOUR GITHUB TOKEN
+        const GITHUB_TOKEN = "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";
+        const MODEL_ENDPOINT = "https://models.inference.ai.azure.com/chat/completions";
+
+        let chats = JSON.parse(localStorage.getItem('tr_v4_chats')) || [];
+        let activeId = localStorage.getItem('tr_v4_id');
+
+        function startApp() {
+            document.getElementById('landing').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('landing').style.display = 'none';
+                const app = document.getElementById('app');
+                app.style.display = 'flex';
+                setTimeout(() => app.style.opacity = '1', 50);
+            }, 500);
+        }
+
+        function init() {
+            lucide.createIcons();
+            if(!chats.length) newChat(); else loadChat(activeId || chats[0].id);
+            if(localStorage.getItem('tr_theme') === 'dark') document.body.classList.add('dark-mode');
+        }
+
+        async function sendMessage() {
+            const el = document.getElementById('uInput');
+            const val = el.value.trim(); if(!val) return;
+            el.value = ''; el.style.height = 'auto';
+
+            appendUI('user', val);
+            const chat = chats.find(c => c.id === activeId);
+            chat.messages.push({ role: 'user', content: val });
+            showLoading(true);
+
+            try {
+                const res = await fetch(MODEL_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${GITHUB_TOKEN}`
+                    },
+                    body: JSON.stringify({
+                        // Using GPT-4o for better 2025/26 context awareness
+                        model: "gpt-4o",
+                        messages: [
+                            { role: "system", content: "You are Trivedh AI, an elite assistant. Today's date is April 20, 2026. Provide accurate information up to this year." },
+                            ...chat.messages
+                        ],
+                        temperature: 0.7
+                    })
+                });
+
+                const data = await res.json();
+                const reply = data.choices[0].message.content;
+                showLoading(false);
+                appendUI('bot', reply);
+                chat.messages.push({ role: 'assistant', content: reply });
+                if(chat.title === 'New Session') chat.title = val.slice(0,25);
+                save(); renderSidebar();
+            } catch (err) {
+                showLoading(false);
+                appendUI('bot', "Connection error with GitHub Engine. Check your token permissions.");
+            }
+        }
+
+        function appendUI(role, text) {
+            const area = document.getElementById('chatArea');
+            const div = document.createElement('div');
+            div.className = `msg-wrapper msg-${role === 'assistant' ? 'bot' : 'user'}`;
+            div.innerHTML = `<div class="bubble">${marked.parse(text)}</div>`;
+            area.appendChild(div);
+            area.scrollTop = area.scrollHeight;
+            hljs.highlightAll();
+        }
+
+        function newChat() {
+            const id = 'c' + Date.now();
+            chats.unshift({ id, title: 'New Session', messages: [] });
+            activeId = id; save(); renderSidebar(); loadChat(id);
+        }
+
+        function loadChat(id) {
+            activeId = id; const chat = chats.find(c => c.id === id);
+            document.getElementById('activeTitle').innerText = chat.title;
+            document.getElementById('chatArea').innerHTML = '';
+            chat.messages.forEach(m => appendUI(m.role, m.content));
+            renderSidebar();
+        }
+
+        function renderSidebar() {
+            const hist = document.getElementById('chatHistory');
+            hist.innerHTML = chats.map(c => `<div class="hist-item ${c.id === activeId ? 'active' : ''}" onclick="loadChat('${c.id}')">${c.title}</div>`).join('');
+        }
+
+        function save() { localStorage.setItem('tr_v4_chats', JSON.stringify(chats)); localStorage.setItem('tr_v4_id', activeId); }
+
+        function showLoading(s) {
+            if(s) {
+                const d = document.createElement('div'); d.id = "loader"; d.className="msg-wrapper msg-bot";
+                d.innerHTML = `<div class="bubble" style="opacity:0.5">Trivedh is processing 2026 data...</div>`;
+                document.getElementById('chatArea').appendChild(d);
+            } else document.getElementById('loader')?.remove();
+        }
+
+        function toggleDark() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('tr_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        document.getElementById('uInput').onkeydown = (e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } };
+
+        init();
+    </script>
+</body>
+</html>
